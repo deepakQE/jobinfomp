@@ -1,0 +1,5 @@
+.form, .form label { display:grid; gap:10px }
+.form input,.form textarea {
+  background:var(--bg); color:var(--ink); padding:10px; border:1px solid var(--line);
+  border-radius:12px; font:inherit; width:100%; resize:vertical;
+}

@@ -1,0 +1,22 @@
+name: Site health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+permissions: {}
+jobs:
+  check:
+    if: vars.JOBINFO_SITE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      SITE: ${{ vars.JOBINFO_SITE_URL }}
+    steps:
+      - name: Check public pages, certificate and database
+        run: |
+          set -euo pipefail
+          [[ "$SITE" == https://* ]]
+          for path in / /robots.txt /sitemap.xml /api/health; do
+            curl --proto '=https' --fail --silent --show-error --max-time 15 --retry 1 -o response "$SITE$path"
+          done
+          jq -e '.ok == true' response
