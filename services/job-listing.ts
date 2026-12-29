@@ -20,6 +20,7 @@ const jobSectionConfig = [
   { type: 'admit-card', label: 'Admit Cards', limit: 8 },
   { type: 'result', label: 'Results', limit: 8 },
   { type: 'answer-key', label: 'Answer Keys', limit: 8 },
+  { type: 'exam-update', label: 'Exam Updates', limit: 8 },
   { type: 'archive', label: 'Archive', limit: 8 },
 ] as const;
 

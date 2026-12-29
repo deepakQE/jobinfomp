@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getJobSections, JOB_POST_COLUMNS } from '../services/job-listing';
 import { cleanText, formatVacancies } from '../lib/format';
+import { isOldJob, matchJob } from '../scripts/job-import-logic';
 
 describe('job listing', () => {
   it('keeps created_at for JobCard and removes expired latest jobs', () => {
@@ -42,5 +43,17 @@ describe('job listing', () => {
 
     expect(sections.find((section) => section.type === 'latest-job')?.posts.map((post) => post.slug)).toEqual(['notified-later', 'saved-later']);
     expect(sections.find((section) => section.type === 'archive')?.posts.map((post) => post.slug)).toEqual(['old-ad']);
+  });
+
+  it('matches imports by slug, then normalized title and organization', () => {
+    const stored = [{ slug: 'known-job', title: 'Known Job', organization: 'MPESB' }];
+    expect(matchJob({ title: 'Known Job', organization: 'Other' }, stored).reason).toBe('matched by slug');
+    expect(matchJob({ title: 'New Job!', organization: 'M.P.E.S.B.' }, [{ title: 'New Job', organization: 'M P E S B' }]).reason).toContain('title + organization');
+  });
+
+  it('uses posted date and deadline instead of saved-at date for cleanup', () => {
+    expect(isOldJob({ title: 'Closed old', posted_date: '2025-01-01', last_date: '2025-02-01', created_at: '2026-10-01' }, new Date('2026-10-12'))).toBe(true);
+    expect(isOldJob({ title: 'Open old', posted_date: '2025-01-01', last_date: '2026-12-01', created_at: '2026-10-01' }, new Date('2026-10-12'))).toBe(false);
+    expect(isOldJob({ title: 'No publication date', last_date: '2025-01-01', created_at: '2025-01-01' }, new Date('2026-10-12'))).toBe(false);
   });
 });

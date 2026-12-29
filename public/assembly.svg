@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340">
+<defs>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb34c"/><stop offset="1" stop-color="#ffe8a5"/></linearGradient>
+ <linearGradient id="stone"><stop stop-color="#975338"/><stop offset=".34" stop-color="#da8650"/><stop offset=".8" stop-color="#ffbc6b"/><stop offset="1" stop-color="#ffdb99"/></linearGradient>
+ <pattern id="brick" width="26" height="14" patternUnits="userSpaceOnUse"><path d="M0 0h26M0 7h26M4 0v7m13 0v7" fill="none" stroke="#823c26" opacity=".25"/></pattern>
+ <pattern id="fence" width="17" height="24" patternUnits="userSpaceOnUse"><path fill="#9e5134" d="M0 4h17v4H0zm0 9h17v4H0z"/><rect width="6" height="24" rx="2" fill="#713c2d"/><path stroke="#fabb78" stroke-width="2" d="M5 1v22"/></pattern>
+ <g id="tree"><path d="M0 0q5-31-10-55l9 8 3-22 2 29 17-19Q4-34 6 0z"/><path d="M-6-38c-19 6-39-14-21-27-4-14 10-21 17-19 1-23 37-22 36 1 16-1 19 18 10 22 10 19-13 25-21 20z"/></g>
+ <g id="beam"><path fill="#653729" d="M-13 0Q60 9 133 0l-2 12q-67 10-142 0z"/><path fill="#e89455" d="M-10 0Q60 7 130 0v9Q60 18-10 9z"/><path stroke="#773d29" stroke-width="5" stroke-dasharray="3 5" d="M-5 5q70 7 130 0"/></g>
+ <g id="post"><path fill="#753b28" d="M0 0h15v146H0z"/><path fill="#f6ad62" d="M10 0h5v146h-5z"/><path stroke="#b36139" stroke-dasharray="4 3" stroke-width="7" d="M5 0v146"/><path fill="#703c2e" d="M-5 56h25v8H-5zm1 75h23v15H-4z"/></g>
+ <path id="dome" d="M211 248a134 134 0 0 1 268 0z"/>
+</defs>
+<circle cx="478" cy="139" r="104" fill="url(#sun)"/>
+<path fill="#fff" opacity=".74" d="M31 131q16-10 34-8c9-23 32-24 43-14 27-38 60-14 64 6q19-3 35 16zm475-39q14-10 31-8c18-35 56-23 62-6q19-4 39 14z"/>
+<path d="M145 57q9-3 16 6 3-11 15-13m14 35q8-3 12 3 5-10 13-10m-1-38q6-1 10 4 2-7 9-9m319 96q8-1 12 5 4-9 13-10" stroke="#215853" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path fill="#a7d6c4" d="M0 272q134-104 189-83t112-12l150 53 144-73 65-23v206H0z"/>
+<path fill="#60ac98" d="M0 303q49-65 120-61t177-39l141 38q95-77 222-59v158H0z"/>
+<g fill="#348876"><use href="#tree" transform="translate(197 260) scale(.7)"/><use href="#tree" transform="translate(485 255) scale(.9)"/><use href="#tree" transform="translate(621 241) scale(1.3)"/></g>
+<path stroke="#713c2d" stroke-width="5" d="M345 43v68"/>
+<path fill="#b36237" d="M330 53q15-12 30 0zm-7 14q22-13 44 0zm-7 15q29-14 58 0z"/>
+<path fill="url(#stone)" d="M308 93h74v28h-74z"/>
+<path fill="url(#fence)" d="M303 90h84v20h-84z"/>
+<use href="#dome" fill="url(#stone)"/><use href="#dome" fill="url(#brick)"/>
+<path fill="url(#stone)" d="M198 228h294v53H198z"/>
+<path fill="url(#fence)" d="M195 211h300v23H195z"/>
+<path fill="#824831" d="M198 234h294v7H198zm103 0h39l-25 48h-58z"/>
+<path stroke="#ffc278" stroke-width="4" d="M303 235l-45 46m81-46-23 46"/>
+<path fill="url(#fence)" d="M146 257h397v31H146z"/>
+<g transform="translate(371 120)"><use href="#post" x="17"/><use href="#post" x="88"/><use href="#beam"/><use href="#beam" y="21"/><use href="#beam" y="42"/><circle cx="60" cy="-4" r="9" fill="none" stroke="#7c4028" stroke-width="5"/></g>
+<path fill="#176b5d" d="M0 311q95-21 146-46 174 40 338 4 104-61 176-61v132H0z"/>
+<g fill="#105849"><use href="#tree" transform="translate(131 295) scale(.96)"/><use href="#tree" transform="translate(542 278) scale(1.15)"/><use href="#tree" transform="translate(660 267) scale(1.9)"/></g>
+<path fill="#063f3b" d="M0 340q39-65 94-47 34-54 86-18 55-30 103 21 165 8 226-11 20-34 61-23 23-63 90-33v111z"/>
+</svg>

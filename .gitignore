@@ -23,7 +23,39 @@
 # secrets and local data
 .env
 .env.*
-!.env.example
+!/.env.example
+.env-*
+*.env
+.npmrc
+.netrc
+_netrc
+id_rsa
+id_ed25519
+*.ppk
+*.jks
+*.keystore
+*.session-*
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.dump
+*.bak
+*.sql.gz
+*.backup
+*firebase-adminsdk*.json
+*service-account*.json
+*service_account*.json
+client_secret*.json
+token.json
+tokens.json
+supabase/.temp/
+supabase/.branches/
+backups/
+data/job_posts-*.json
+__pycache__/
+*.pyc
+.venv/
 *.pem
 *.key
 *.p12
@@ -32,8 +64,6 @@
 *.session
 *.sqlite
 *.log
-service-account*.json
-firebase-adminsdk*.json
 credentials*.json
 secrets*.json
 .envrc
@@ -45,6 +75,7 @@ secrets*.json
 .netlify
 
 # generated and local tooling
+/docs/previews/
 .next
 node_modules
 coverage
